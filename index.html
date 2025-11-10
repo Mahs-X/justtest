@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder Lite - শিক্ষা হোক সহজ</title>
+    <style>
+        /* CSS কোড নিচে দেওয়া আছে */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* হেডার: সবার উপরে স্থির (fixed) থাকবে না যাতে পুরোনো ফোনগুলোর রেন্ডারিং সহজ হয় */
+        .header {
+            background-color: #007bff; /* PathFinder-এর জন্য একটি নীল রঙ */
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            border-bottom: 2px solid #0056b3;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.5em; /* J2-এর মতো ছোট স্ক্রিনের জন্য ফন্ট সাইজ ছোট রাখা হলো */
+        }
+
+        .container {
+            width: 95%; /* ছোট স্ক্রিনের জন্য উইডথ 100% এর কাছাকাছি রাখা */
+            max-width: 600px; /* ডেস্কটপে খুব বেশি বড় হবে না */
+            margin: 20px auto;
+            padding: 0;
+        }
+
+        /* নেভিগেশন মেনু */
+        .nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+            display: flex; /* Flexbox ব্যবহার করা হলো - এটি J2-এর ব্রাউজারগুলো সাধারণত সাপোর্ট করে */
+            justify-content: space-around;
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav li a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .nav li a:hover {
+            background-color: #e2e6ea;
+            color: #0056b3;
+        }
+        
+        /* সেকশন বা অধ্যায় কার্ড */
+        .section-card {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #28a745; /* হাইলাইটের জন্য */
+        }
+
+        .section-card h2 {
+            margin-top: 0;
+            color: #28a745; /* সবুজ রঙ */
+            font-size: 1.3em;
+        }
+
+        /* লেভেল বা ধাপ */
+        .level-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .level-list li {
+            background-color: #e9ecef;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .level-list li a {
+            text-decoration: none;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-complete {
+            color: white;
+            background-color: #28a745;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+        }
+
+        .status-incomplete {
+            color: white;
+            background-color: #ffc107;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+        }
+        
+        /* ফুটার */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            background-color: #343a40;
+            color: white;
+            font-size: 0.8em;
+        }
+
+        /* অতিরিক্ত স্টাইল: ল্যাটিন ও অন্যান্য দেশের জন্য */
+        .localization-text {
+            text-align: center;
+            margin: 20px 0;
+            font-style: italic;
+            color: #6c757d;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>PathFinder Lite</h1>
+        <p>আপনার ১ ডলারের শিক্ষা প্ল্যাটফর্ম</p>
+    </header>
+
+    <div class="container">
+        <nav class="nav">
+            <ul>
+                <li><a href="#">হোম</a></li>
+                <li><a href="#">K1</a></li>
+                <li><a href="#">K10</a></li>
+                <li><a href="#">ফ্রিল্যান্সিং</a></li>
+            </ul>
+        </nav>
+
+        <div class="localization-text">
+             "আগামী দুই বছরে ৫০+ কান্ট্রিতে এক্সপ্যান্ড করব ইনশাআল্লাহ!"
+        </div>
+
+        <section class="section-card">
+            <h2>গণিত (Mathematics) - ক্লাস ১০</h2>
+            <ul class="level-list">
+                <li>
+                    <a href="#">
+                        <span>লেভেল ১: সংখ্যা পদ্ধতি</span>
+                        <span class="status-complete">সম্পূর্ণ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span>লেভেল ২: বীজগাণিতিক সূত্রাবলী</span>
+                        <span class="status-complete">সম্পূর্ণ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span>লেভেল ৩: জ্যামিতির মূলনীতি</span>
+                        <span class="status-incomplete">চলছে</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span>লেভেল ৪: ত্রিকোণমিতি</span>
+                        <span class="status-incomplete">শুরু করুন</span>
+                    </a>
+                </li>
+                </ul>
+            <p style="text-align:center; margin-top: 15px; font-weight: bold;">৫টি লেভেল শেষ হলে অভিজ্ঞ শিক্ষকের লাইভ ক্লাস শুরু হবে।</p>
+        </section>
+        
+        <section class="section-card">
+            <h2>বাংলা (Bangla) - ক্লাস ১০</h2>
+            <ul class="level-list">
+                <li>
+                    <a href="#">
+                        <span>লেভেল ১: ব্যাকরণ - ধ্বনি ও বর্ণ</span>
+                        <span class="status-complete">সম্পূর্ণ</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <span>লেভেল ২: সাহিত্য - গদ্যপাঠ</span>
+                        <span class="status-incomplete">চলছে</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        </div>
+
+    <footer class="footer">
+        <p>© 2025 PathFinder. | জ্ঞান অর্জনই আমাদের মূল লক্ষ্য।</p>
+        <p>প্ল্যাটফর্ম লঞ্চ: জানুয়ারি ১৫, ২০২৬ ইনশাআল্লাহ।</p>
+    </footer>
+
+</body>
+</html>
